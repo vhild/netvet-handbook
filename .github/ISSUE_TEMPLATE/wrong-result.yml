@@ -1,0 +1,24 @@
+name: Wrong result
+description: A lookup or a page of netvet shows a wrong or missing fact.
+labels: ["wrong result"]
+body:
+  - type: input
+    id: query
+    attributes:
+      label: Input or page
+      description: The domain, IP address or page address. Do not enter personal data.
+      placeholder: example.com or https://netvet.sh/pq
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong?
+      description: The fact that netvet shows, and the correct fact with a source.
+    validations:
+      required: true
+  - type: input
+    id: time
+    attributes:
+      label: Time of the lookup (UTC)
+      placeholder: 2026-12-17 14:00

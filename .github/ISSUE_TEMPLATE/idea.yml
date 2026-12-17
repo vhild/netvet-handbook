@@ -1,0 +1,16 @@
+name: Idea
+description: A new check, source or feature for netvet.
+labels: ["idea"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea
+      description: What should netvet do, and for whom?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Data source
+      description: A public source for the data, if you know one.

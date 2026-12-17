@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A report of netvet is wrong, or a page violates a right
+    url: mailto:contact@netvet.sh
+    about: Write an email. netvet withdraws a wrong report and shows the reason on its page.
+  - name: Security problem
+    url: https://github.com/vhild/netvet-handbook/blob/main/SECURITY.md
+    about: Do not open a public issue. Report it by email.

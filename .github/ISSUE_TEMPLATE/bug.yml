@@ -1,0 +1,22 @@
+name: Bug
+description: A page, the API or the MCP server does not work as expected.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: The request or the clicks that show the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual result
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: Browser, program or agent
+      placeholder: Safari on iPhone, curl, Claude with MCP
