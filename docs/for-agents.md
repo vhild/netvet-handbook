@@ -37,6 +37,7 @@ The changes of `/v1/` during the beta, newest first.
 
 | Date | Change |
 | --- | --- |
+| 2026-12-19 | New: the fields `network.country` and `ipv6_interface` in `https://netvet.me/v1/me`. See [own connection](own-connection.md). |
 | 2026-12-18 | New: `/v1/domain/{name}/subdomains` answers the top 10,000 domains at once from netvet's weekly search, with `stored` and `note`. `?live=true` and the MCP argument `live` ask for a new search. See [lookup](lookup.md#stored-answers-of-the-weekly-search). |
 | 2026-12-18 | New: the field `mixed` in `/v1/pq/domain/{name}`: the last confirmation test found addresses with and without ML-KEM. See [post-quantum observer](pq-observer.md#confirmation-test). |
 | 2026-12-18 | New: `/v1/domain/{name}/history` and the MCP tool `domain_history`. See [domain history](domain-history.md). |

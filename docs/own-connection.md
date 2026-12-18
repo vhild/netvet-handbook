@@ -1,0 +1,100 @@
+# Own connection (netvet.me)
+
+[netvet.me](https://netvet.me) answers one question: what does the internet see of my connection?
+Try it in a browser, or with `curl https://netvet.me/ip`.
+
+The check covers only the connection. It does not check the computer. A browser cannot see open ports, the DNS settings or the installed software.
+
+## Privacy
+
+- netvet sends the address of the visitor to nobody.
+- netvet does not write the address or the request facts to the disk or into a log.
+- All facts come from lists that are already on the server.
+- The link "Full lookup" opens a normal [lookup](lookup.md) of the address. That lookup asks the registry and DNS servers. So it starts only after a click.
+
+## Facts
+
+| Fact | Content | Source |
+| --- | --- | --- |
+| Address | The IP address of the request and its version. | The connection |
+| Other version | The address of the other IP version, or a note that the version does not work. | A test over `v4.netvet.me` or `v6.netvet.me` |
+| Network | AS number, name and prefix. | Routing table of RIPE RIS and the list of network names of RIPE NCC |
+| Country of the network | The country where the network is registered. | The list of network names |
+| Route check (RPKI) | Valid, invalid or unknown. | The RPKI data of netvet |
+| Type of the network | CDN, cloud or hosting provider, if netvet knows the network. | A built-in list of large networks |
+| Tor exit | Yes or no. | The exit list of the Tor Project |
+| Second half of the IPv6 address | Hardware, manual or random. See below. | The address |
+| Your request | Kind of client, browser and system, HTTP version, TLS, privacy signals, languages and all request headers. | The request |
+
+Rules for the text:
+
+1. A hosting provider or a CDN is not a proof of a VPN. The page says: "Normal for a VPN, a relay service or a cloud server."
+2. If no sign exists, the page does not say "no VPN". netvet knows only a few large networks.
+3. The page does not judge the visitor and shows no "risk score".
+4. If a list is missing or too old, the fact is "unknown".
+
+### Country of the network
+
+The country of the network is the country of its registration. It is not the location of the visitor.
+A large provider, a VPN or a cloud network can serve visitors in many countries.
+The browser gives the name of the country in the language of the visitor.
+
+### Second half of the IPv6 address
+
+An IPv6 address has two halves of 64 bits. The provider gives the first half. The device chooses the second half, the interface ID.
+
+| Type | Rule | Meaning |
+| --- | --- | --- |
+| `hardware` | Bytes 4 and 5 of the interface ID are `ff:fe` (EUI-64). | The address contains the hardware address (MAC) of the device. Websites can recognize the device in other networks. Turn on the privacy extensions of the system. |
+| `manual` | The first 48 bits of the interface ID are zero, for example `::1`. | A short address, set by hand or by a DHCPv6 server. This is common for servers. |
+| `random` | All other addresses. | The device probably uses privacy extensions (RFC 8981) or a stable random address (RFC 7217). netvet cannot tell these two apart. |
+
+netvet does not show the hardware address and does not look up the maker of the device.
+The rule sees only the form of the address. A random address can still stay the same for a long time.
+
+## IPv4 and IPv6
+
+One connection uses only one IP version. So a small script on the page asks the other host name:
+
+| Name | IP version |
+| --- | --- |
+| `netvet.me` | IPv4 and IPv6 |
+| `v4.netvet.me` | Only IPv4 |
+| `v6.netvet.me` | Only IPv6 |
+
+The script waits at most 5 seconds. Without JavaScript, the page shows a link to the other host name.
+If IPv4 and IPv6 use different networks, the page says: "This can be normal. If you use a VPN, one version possibly does not go through the VPN."
+
+## Requests
+
+| Request | Answer |
+| --- | --- |
+| `GET https://netvet.me/` | The page |
+| `GET https://netvet.me/ip` | Only the address as text, with a line break at the end |
+| `GET https://netvet.me/v1/me` | The facts as JSON |
+
+`v4.netvet.me` and `v6.netvet.me` answer the same requests.
+
+Example for `GET /v1/me` (shortened):
+
+```json
+{
+  "ip": "2001:db8::211:22ff:fe33:4455",
+  "version": 6,
+  "network": { "prefix": "2001:db8::/32", "asn": 64500, "name": "EXAMPLE-AS Example Ltd, DE", "country": "DE", "other_origins": [] },
+  "rpki": "valid",
+  "network_type": null,
+  "tor_exit": null,
+  "ipv6_interface": "hardware"
+}
+```
+
+- An unknown value is `null`.
+- `network.country` is `null` if the list has no country for the network.
+- `ipv6_interface` exists only for an IPv6 address.
+- `tor_exit` is `null` for an IPv6 address that is not in the list, because the list has only IPv4 addresses.
+- The object `request` has the facts of "Your request". An AI agent can see what websites see of its requests.
+- Each answer has `Cache-Control: no-store`.
+- The limit of the API applies: 30 requests each minute. See [for AI agents](for-agents.md#rules).
+
+The [OpenAPI file](https://netvet.sh/openapi.json) describes all fields.

@@ -43,6 +43,7 @@ flowchart LR
 | [Domain history](docs/domain-history.md) | How netvet records the changes of the top 100,000 domains. |
 | [Post-quantum observer](docs/pq-observer.md) | How netvet measures post-quantum key exchange on the top websites. |
 | [Posts](docs/posts.md) | From a draft to a published post. |
+| [Own connection](docs/own-connection.md) | What netvet.me shows about your connection. |
 | [Data sources](docs/data-sources.md) | All sources and what netvet uses them for. |
 | [For AI agents](docs/for-agents.md) | API, OpenAPI, MCP server and the rules. |
 
@@ -65,3 +66,4 @@ netvet is free and needs no account. If netvet is useful for you, you can sponso
 - For language models: https://netvet.sh/llms.txt
 - Post-quantum report: https://netvet.sh/pq
 - RSS feed: https://netvet.sh/feed.xml
+- Check of the own connection: https://netvet.me
