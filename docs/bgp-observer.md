@@ -37,6 +37,17 @@ flowchart TD
 - **Unusual routes:** in a learning phase, netvet records the normal patterns of each network. Later only new patterns create candidates.
 - **RPKI:** RPKI data says which AS may announce a prefix. The text names an invalid route.
 
+## Reserved AS numbers
+
+Some AS numbers are reserved, for example for documentation or for private use. No network may use them on the internet.
+They still appear in paths after configuration errors.
+
+- A path with a reserved AS number gets no check for unusual routes.
+- A route with a reserved origin AS is not a suspicious route.
+- So no incident and no post names a reserved AS number as the source.
+
+The list follows the IANA registry "Special-Purpose AS Numbers": 0, 23456, 64496 to 131071 and 4200000000 to 4294967295.
+
 ## End of an incident
 
 An incident ends when no peer sees the route for 10 minutes.
@@ -45,3 +56,4 @@ An incident ends when no peer sees the route for 10 minutes.
 
 - netvet sees only routes that the peers of RIPE RIS receive. Many networks filter very specific routes, for example a /32.
 - The stream sends only changes. After a restart, netvet does not know routes that started before.
+- netvet misses an unusual route in a path that also has a reserved AS number.

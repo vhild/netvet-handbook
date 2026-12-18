@@ -37,6 +37,7 @@ The changes of `/v1/` during the beta, newest first.
 
 | Date | Change |
 | --- | --- |
+| 2026-12-18 | New: the field `mixed` in `/v1/pq/domain/{name}`: the last confirmation test found addresses with and without ML-KEM. See [post-quantum observer](pq-observer.md#confirmation-test). |
 | 2026-12-18 | New: `/v1/domain/{name}/history` and the MCP tool `domain_history`. See [domain history](domain-history.md). |
 | 2026-12-18 | Renamed: an incident has `kind` `unexpected_origin` or `unexpected_path` (before: `hijack`, `leak`), `source` (before: `actor`), and `received_from`, `passed_to`, `relationship_inferred` (before: `leak_from`, `leak_to`, `leak_inferred`). The finding `servers.incident_actor` is now `servers.incident_source`. |
 | 2026-12-18 | Domains on the private part of the Public Suffix List, for example `github.io`, are now normal registered domains. |
