@@ -66,9 +66,11 @@ The main source is crt.sh. It is often slow, so this search has its own rules.
 
 ```mermaid
 flowchart TD
-    req[Request for the subdomains] --> cached{In the cache?}
+    req[Request for the subdomains] --> cached{In the cache of the last 24 hours?}
     cached -- yes --> answer[Answer at once]
-    cached -- no --> running{Search for this domain already running?}
+    cached -- no --> stored{"Top 10,000 domain with a weekly search of at most 8 days? Not with ?live=true"}
+    stored -- yes --> answerStored["Answer at once, with stored: true"]
+    stored -- no --> running{Search for this domain already running?}
     running -- yes --> wait[Wait for this search]
     running -- no --> place{Free place? At most 4 searches at the same time}
     place -- no --> queue[Wait for a free place]
@@ -83,6 +85,22 @@ flowchart TD
 
 - The search continues after 45 seconds, for at most 100 seconds. A second try then often gets the result from the cache.
 - The limits protect crt.sh and the server memory, whatever the number of users.
+
+### Stored answers of the weekly search
+
+The [domain history](domain-history.md) searches the top 10,000 domains once a week. netvet keeps the full answer of each search.
+For these domains, the API answers at once from it, if the search is at most 8 days old.
+
+| Field | Meaning |
+| --- | --- |
+| `stored` | `true` if the answer comes from the weekly search. Missing for a new search. |
+| `fetched_at` | The time of the search, not of the request. |
+| `note` | The date of the search and how to get a new search. |
+
+- `current` is set again at the time of the request. A certificate can end after the search.
+- `?live=true` asks for a new search, for example `GET /v1/domain/example.com/subdomains?live=true`. A result of the last 24 hours can still come from the cache.
+- The MCP tool `domain_subdomains` has the optional argument `live` for the same purpose.
+- Use `live` only when the age matters, for example after a new certificate. The weekly answer is enough for most questions.
 
 ## Limits
 
