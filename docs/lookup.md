@@ -14,6 +14,12 @@ flowchart LR
     kind -- URL --> host
 ```
 
+## Registered domain
+
+netvet finds the registered domain with the ICANN part of the Public Suffix List. For example, the registered domain of `www.example.co.uk` is `example.co.uk`.
+
+netvet does not use the private part of the list. That part names domains of companies that give subdomains to their customers, for example `github.io` or `cloudfront.net`. So `github.io` gets a normal domain lookup, and `user.github.io` gets a host lookup below `github.io`.
+
 ## Groups of a domain lookup
 
 All groups run at the same time. If one source fails, only its group has an error. The other groups keep their facts.
@@ -25,6 +31,7 @@ All groups run at the same time. If one source fails, only its group has an erro
 | Servers: network (AS), RPKI status, provider | Routing data of RIPE RIS, RPKI data |
 | BGP incidents | The netvet event store |
 | Post-quantum key exchange | The netvet observer, or a live test |
+| History | The [domain history](domain-history.md), only for domains of the top 100,000 |
 
 ## Requests of the start page
 

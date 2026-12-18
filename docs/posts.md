@@ -20,6 +20,7 @@ stateDiagram-v2
 ## Rules
 
 - The text uses only facts from the event store. It fits into one post on X: at most 280 characters.
+- The text says what netvet observed, not why it happened. netvet cannot see the cause. Example: "Suspicious BGP route: AS8342 (JSC RTComm.RU) announced 104.244.42.0/24 of Twitter. AS8342 did not announce it in the 14 days before. …"
 - After the review, netvet does not change the text.
 - The review checks the facts, earlier posts about the same network and prefix, and known false alarms.
 - netvet publishes in the [RSS feed](https://netvet.sh/feed.xml) first. X and Threads follow later.

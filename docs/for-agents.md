@@ -19,6 +19,7 @@ flowchart TD
     t -- "is it trustworthy or safe" --> f["/v1/domain/{name}/findings"]
     t -- "which subdomains exist" --> s["/v1/domain/{name}/subdomains"]
     t -- "the website itself" --> w["/v1/web/{host}"]
+    t -- "what changed at a domain" --> h["/v1/domain/{name}/history"]
     t -- "post-quantum TLS" --> p["/v1/pq/domain/{name}"]
     t -- "a BGP incident" --> i["/v1/incident/{number}"]
 ```
@@ -28,3 +29,11 @@ flowchart TD
 - 30 requests each minute for each client address. MCP calls count too. Read `RateLimit-Remaining`, and wait `Retry-After` seconds after an answer 429.
 - Within `/v1/`, netvet only adds fields. A breaking change gets `/v2/`, and `/v1/` stays at least 6 months after that.
 - Each request only reads public data. A sandbox is not needed.
+
+## Changes
+
+| Date | Change |
+| --- | --- |
+| 2026-12-18 | New: `/v1/domain/{name}/history` and the MCP tool `domain_history`. See [domain history](domain-history.md). |
+| 2026-12-18 | Renamed before the first users: an incident has `kind` `unexpected_origin` or `unexpected_path` (before: `hijack`, `leak`), `source` (before: `actor`), and `received_from`, `passed_to`, `relationship_inferred` (before: `leak_from`, `leak_to`, `leak_inferred`). The finding `servers.incident_actor` is now `servers.incident_source`. |
+| 2026-12-18 | Domains on the private part of the Public Suffix List, for example `github.io`, are now normal registered domains. |

@@ -39,7 +39,8 @@ flowchart LR
 | --- | --- |
 | [Architecture](docs/architecture.md) | The parts of netvet and how they work together. |
 | [Lookup](docs/lookup.md) | What happens when you look up a domain or an IP address. |
-| [BGP observer](docs/bgp-observer.md) | How netvet finds BGP hijacks and route leaks. |
+| [BGP observer](docs/bgp-observer.md) | How netvet finds suspicious and unusual BGP routes. |
+| [Domain history](docs/domain-history.md) | How netvet records the changes of the top 100,000 domains. |
 | [Post-quantum observer](docs/pq-observer.md) | How netvet measures post-quantum key exchange on the top websites. |
 | [Posts](docs/posts.md) | From a draft to a published post. |
 | [Data sources](docs/data-sources.md) | All sources and what netvet uses them for. |
