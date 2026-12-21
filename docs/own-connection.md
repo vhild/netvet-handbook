@@ -12,7 +12,8 @@ The check covers only the connection. It does not check the computer. A browser 
 - All facts come from lists that are already on the server.
 - The values of "What scripts can read" stay in the browser. netvet does not receive them.
 - The time zone of the browser stays in the browser.
-- The STUN server of the WebRTC test sees the same address as the page. It writes no log. The script loads the file `/tz.json`, which is the same for each visitor.
+- The STUN server of the WebRTC test sees the same address as the page. It writes no log.
+- The name server of the DNS test sees the address of your DNS resolver. netvet keeps it 2 minutes in memory with a random token and writes no log. The script loads the file `/tz.json`, which is the same for each visitor.
 - The link "Full lookup" opens a normal [lookup](lookup.md) of the address. That lookup asks the registry and DNS servers. So it starts only after a click.
 
 ## Facts
@@ -28,6 +29,7 @@ The check covers only the connection. It does not check the computer. A browser 
 | Route check (RPKI) | Valid, invalid or unknown. | The RPKI data of netvet |
 | Type of the network | CDN, cloud or hosting provider, if netvet knows the network. | A built-in list of large networks |
 | WebRTC | The addresses that a website can learn through WebRTC. See below. | A test with the STUN server of netvet |
+| DNS | The resolvers that look up names for your device, and a possible DNS leak. See below. | A test with the name server of netvet |
 | Tor exit | Yes or no. | The exit list of the Tor Project |
 | Second half of the IPv6 address | Hardware, manual or random. See below. | The address |
 | What scripts can read | Screen and device, settings and the graphics card. See below. | The browser |
@@ -111,6 +113,29 @@ The script of the page asks the STUN server of netvet (UDP port 3478 on `v4.netv
 - For another address, the script asks `GET /v1/me/network?ip=` for its network. netvet uses only its own lists and stores nothing.
 - Without JavaScript, the row is missing.
 
+### DNS
+
+A VPN must also carry the DNS requests. Otherwise the internet provider sees the names of the websites that you visit. This is a DNS leak.
+
+1. The script makes a random token and lets the browser look up 4 names, for example `k7f3q9x2m4p8-1.dns.netvet.me`. No cache knows these names.
+2. Your resolver asks the name server of netvet for the names. The name server answers that the names do not exist. So the browser opens no connection.
+3. The script asks `GET /v1/me/dns?token=` for the resolvers of the token.
+
+| Result | Text on the page |
+| --- | --- |
+| `same_network` | "The resolvers are in the network of the page. This is normal." |
+| `public_resolver` | "Your device uses the public DNS of Cloudflare. If you did not choose it, your browser probably uses its setting Secure DNS (DNS over HTTPS)." |
+| `possible_leak` | "The page came through AS49981 (WorldStream), NL, but your DNS requests come from AS3320 (DTAG), DE. Your internet provider possibly sees the names that you look up." |
+| `other_network` | "The resolvers are in another network than the page. This can be normal: some providers and VPNs use a separate network for DNS." |
+| `no_request` | "netvet got no DNS request. A browser extension or a setting possibly blocks the test." |
+| `unknown_network` | "netvet does not know the network of all resolvers." |
+
+- `possible_leak` needs two signs: the page came through a hosting, cloud or CDN network or through Tor, and a resolver is in an ordinary network. A resolver in another hosting network is no leak: many VPNs run their resolvers there.
+- The public resolvers are Cloudflare, Google, Quad9, OpenDNS, NextDNS and AdGuard.
+- Some resolvers send a part of your address with the question (EDNS Client Subnet). The page shows it: "Your resolver sends a part of your address (203.0.113.0/24) to the name servers of the websites."
+- The test sees only the last resolver. A router that forwards the requests to the provider shows the resolver of the provider.
+- Without JavaScript, the row is missing.
+
 ### Second half of the IPv6 address
 
 An IPv6 address has two halves of 64 bits. The provider gives the first half. The device chooses the second half, the interface ID.
@@ -145,6 +170,7 @@ If IPv4 and IPv6 use different networks, the page says: "This can be normal. If 
 | `GET https://netvet.me/ip` | Only the address as text, with a line break at the end |
 | `GET https://netvet.me/v1/me` | The facts as JSON |
 | `GET https://netvet.me/v1/me/network?ip=<address>` | The same facts for another address, without `request`. For the WebRTC test. |
+| `GET https://netvet.me/v1/me/dns?token=<token>` | The resolvers of the DNS test and its `result`. A token has 12 to 32 characters of `a`–`z` and `0`–`9`. The resolvers stay 2 minutes in memory. |
 | `GET https://netvet.me/tz.json` | The country of each time zone, for the script of the page |
 
 `v4.netvet.me` and `v6.netvet.me` answer the same requests.
