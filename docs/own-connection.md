@@ -123,7 +123,7 @@ A VPN must also carry the DNS requests. Otherwise the internet provider sees the
 
 | Result | Text on the page |
 | --- | --- |
-| `same_network` | "The resolvers are in the network of the page. This is normal." |
+| `same_network` | "The resolvers are in the network of the page or of the same provider. This is normal." |
 | `public_resolver` | "Your device uses the public DNS of Cloudflare. If you did not choose it, your browser probably uses its setting Secure DNS (DNS over HTTPS)." |
 | `possible_leak` | "The page came through AS49981 (WorldStream), NL, but your DNS requests come from AS3320 (DTAG), DE. Your internet provider possibly sees the names that you look up." |
 | `other_network` | "The resolvers are in another network than the page. This can be normal: some providers and VPNs use a separate network for DNS." |
