@@ -21,7 +21,7 @@ The check covers only the connection. It does not check the computer. A browser 
 | Other version | The address of the other IP version, or a note that the version does not work. | A test over `v4.netvet.me` or `v6.netvet.me` |
 | Network | AS number, name and prefix. | Routing table of RIPE RIS and the list of network names of RIPE NCC |
 | Country of the network | The country where the network is registered. | The list of network names |
-| Size of the network | The IPv4 prefixes, the IPv4 addresses and the IPv6 prefixes that the network announces, and its rank. See below. | Routing table of RIPE RIS |
+| Size of the network | The IPv4 prefixes, the IPv4 addresses and the IPv6 prefixes that the network announces. See below. | Routing table of RIPE RIS |
 | Time zone of your browser | The time zone and its country. See below. | The browser |
 | Route check (RPKI) | Valid, invalid or unknown. | The RPKI data of netvet |
 | Type of the network | CDN, cloud or hosting provider, if netvet knows the network. | A built-in list of large networks |
@@ -51,9 +51,8 @@ netvet counts the routes of the origin AS in the routing table of RIPE RIS.
 | IPv4 prefixes | The routes with this origin. A prefix with several origins counts for each of them. |
 | IPv4 addresses | The union of the IPv4 prefixes. A prefix inside a larger prefix of the same AS does not count twice. |
 | IPv6 prefixes | The routes with this origin. IPv6 has no count of addresses: the numbers are too large to mean something. |
-| Rank | The place of the AS by IPv4 addresses among all AS with IPv4 routes: the largest 1%, 5% or 25%, or nothing. |
 
-Example: "AS3320 announces 915 IPv4 prefixes with 34.3 million addresses and 42 IPv6 prefixes. It is among the largest 1% of the networks."
+Example: "AS3320 announces 915 IPv4 prefixes with 34.3 million addresses and 42 IPv6 prefixes."
 
 - The table counts only routes that at least 10 RIS peers see.
 - The numbers show the announced size, not the number of customers.
@@ -81,7 +80,7 @@ An IPv6 address has two halves of 64 bits. The provider gives the first half. Th
 | --- | --- | --- |
 | `hardware` | Bytes 4 and 5 of the interface ID are `ff:fe` (EUI-64). | The address contains the hardware address (MAC) of the device. Websites can recognize the device in other networks. Turn on the privacy extensions of the system. |
 | `manual` | The first 48 bits of the interface ID are zero, for example `::1`. | A short address, set by hand or by a DHCPv6 server. This is common for servers. |
-| `random` | All other addresses. | The device probably uses privacy extensions (RFC 8981) or a stable random address (RFC 7217). netvet cannot tell these two apart. |
+| `random` | All other addresses. | The device probably uses privacy extensions (RFC 8981) or a stable random address (RFC 7217). |
 
 netvet does not show the hardware address and does not look up the maker of the device.
 The rule sees only the form of the address. A random address can still stay the same for a long time.
@@ -126,7 +125,7 @@ Example for `GET /v1/me` (shortened):
 
 - An unknown value is `null`.
 - `network.country` is `null` if the list has no country for the network.
-- `network.size` is `null` if a routing table is missing. `top_percent` is 1, 5, 25 or `null`.
+- `network.size` is `null` if a routing table is missing. `top_percent` is 1, 5, 25 or `null`: the rank of the AS by IPv4 addresses among all AS with IPv4 routes. The page does not show it.
 - `ipv6_interface` exists only for an IPv6 address.
 - `tor_exit` is `null` for an IPv6 address that is not in the list, because the list has only IPv4 addresses.
 - The object `request` has the facts of "Your request". An AI agent can see what websites see of its requests.
