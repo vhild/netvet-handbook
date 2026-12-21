@@ -11,7 +11,8 @@ The check covers only the connection. It does not check the computer. A browser 
 - netvet does not write the address or the request facts to the disk or into a log.
 - All facts come from lists that are already on the server.
 - The values of "What scripts can read" stay in the browser. netvet does not receive them.
-- The time zone of the browser stays in the browser. The script loads the file `/tz.json`, which is the same for each visitor.
+- The time zone of the browser stays in the browser.
+- The STUN server of the WebRTC test sees the same address as the page. It writes no log. The script loads the file `/tz.json`, which is the same for each visitor.
 - The link "Full lookup" opens a normal [lookup](lookup.md) of the address. That lookup asks the registry and DNS servers. So it starts only after a click.
 
 ## Facts
@@ -26,6 +27,7 @@ The check covers only the connection. It does not check the computer. A browser 
 | Time zone of your browser | The time zone and its country. See below. | The browser |
 | Route check (RPKI) | Valid, invalid or unknown. | The RPKI data of netvet |
 | Type of the network | CDN, cloud or hosting provider, if netvet knows the network. | A built-in list of large networks |
+| WebRTC | The addresses that a website can learn through WebRTC. See below. | A test with the STUN server of netvet |
 | Tor exit | Yes or no. | The exit list of the Tor Project |
 | Second half of the IPv6 address | Hardware, manual or random. See below. | The address |
 | What scripts can read | Screen and device, settings and the graphics card. See below. | The browser |
@@ -90,6 +92,25 @@ The script of each website can read these values without a question to the visit
 - The section ends with a note: together, these values can recognize a browser on other websites, also without cookies (browser fingerprinting). Tor Browser, Brave and Firefox with resistFingerprinting make some values the same for all users, or random.
 - Without JavaScript, the section says that websites cannot read these values.
 
+### WebRTC
+
+WebRTC is the part of the browser for video calls. The script of any website can use it to learn the addresses of the browser, without a question. A VPN in the browser, for example an extension, is often only a proxy. WebRTC can go around it.
+
+The script of the page asks the STUN server of netvet (UDP port 3478 on `v4.netvet.me` and `v6.netvet.me`) for the address that it sees.
+
+| Case | Text on the page |
+| --- | --- |
+| The same address as the page | "WebRTC shows no other address than the page." |
+| Another address | "WebRTC shows 84.150.x.x of AS3320 (DTAG), DE. The page sees …. A website can see this address, also behind a VPN." |
+| An IPv6 address, but the page came over IPv4 | "Your VPN possibly does not cover IPv6." |
+| Local addresses | "Your browser hides your local addresses." or "WebRTC shows your local address 192.168.1.20." |
+| No answer over UDP | "Your connection, your VPN or a browser setting blocks it." |
+| WebRTC off | "WebRTC is off or blocked in your browser." |
+
+- An IPv6 address in the same /64 network as the page counts as the same address. A device has several addresses there.
+- For another address, the script asks `GET /v1/me/network?ip=` for its network. netvet uses only its own lists and stores nothing.
+- Without JavaScript, the row is missing.
+
 ### Second half of the IPv6 address
 
 An IPv6 address has two halves of 64 bits. The provider gives the first half. The device chooses the second half, the interface ID.
@@ -123,6 +144,7 @@ If IPv4 and IPv6 use different networks, the page says: "This can be normal. If 
 | `GET https://netvet.me/` | The page |
 | `GET https://netvet.me/ip` | Only the address as text, with a line break at the end |
 | `GET https://netvet.me/v1/me` | The facts as JSON |
+| `GET https://netvet.me/v1/me/network?ip=<address>` | The same facts for another address, without `request`. For the WebRTC test. |
 | `GET https://netvet.me/tz.json` | The country of each time zone, for the script of the page |
 
 `v4.netvet.me` and `v6.netvet.me` answer the same requests.
