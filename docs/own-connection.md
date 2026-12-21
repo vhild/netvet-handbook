@@ -10,6 +10,7 @@ The check covers only the connection. It does not check the computer. A browser 
 - netvet sends the address of the visitor to nobody.
 - netvet does not write the address or the request facts to the disk or into a log.
 - All facts come from lists that are already on the server.
+- The values of "What scripts can read" stay in the browser. netvet does not receive them.
 - The time zone of the browser stays in the browser. The script loads the file `/tz.json`, which is the same for each visitor.
 - The link "Full lookup" opens a normal [lookup](lookup.md) of the address. That lookup asks the registry and DNS servers. So it starts only after a click.
 
@@ -27,6 +28,7 @@ The check covers only the connection. It does not check the computer. A browser 
 | Type of the network | CDN, cloud or hosting provider, if netvet knows the network. | A built-in list of large networks |
 | Tor exit | Yes or no. | The exit list of the Tor Project |
 | Second half of the IPv6 address | Hardware, manual or random. See below. | The address |
+| What scripts can read | Screen and device, settings and the graphics card. See below. | The browser |
 | Your request | Kind of client, browser and system, HTTP version, TLS, privacy signals, languages and all request headers. | The request |
 
 Rules for the text:
@@ -71,6 +73,22 @@ The script reads the time zone of the browser, for example `Europe/Berlin`. The 
 - The language of the browser is only a second sign: many people use `en-US` in all countries. A different language region alone gives no text.
 - Without JavaScript, the row is missing.
 - The time zone is not in `/v1/me`. Only the browser knows it.
+
+### What scripts can read
+
+The script of each website can read these values without a question to the visitor. The page shows them, so the visitor sees what a website learns.
+
+| Group | Values |
+| --- | --- |
+| Screen and device | Screen size, window size, pixel ratio, color depth, touch points, processor cores, memory (only Chrome and Edge, at most "at least 8 GB") |
+| Settings | Dark mode, reduced motion, cookies, all languages, Global Privacy Control (with the value of the header `Sec-GPC`) |
+| Graphics | The name of the graphics card from WebGL. Some browsers give only a general name. |
+
+- A value that the browser does not give is "Not available".
+- The values stay in the browser. They are not in `/v1/me`.
+- netvet computes no score of how rare a browser is. A score needs the data of other visitors, and netvet stores none.
+- The section ends with a note: together, these values can recognize a browser on other websites, also without cookies (browser fingerprinting). Tor Browser, Brave and Firefox with resistFingerprinting make some values the same for all users, or random.
+- Without JavaScript, the section says that websites cannot read these values.
 
 ### Second half of the IPv6 address
 
