@@ -82,7 +82,7 @@ The script of each website can read these values without a question to the visit
 | --- | --- |
 | Screen and device | Screen size, window size, pixel ratio, color depth, touch points, processor cores, memory (only Chrome and Edge, at most "at least 8 GB") |
 | Settings | Dark mode, reduced motion, cookies, all languages, Global Privacy Control (with the value of the header `Sec-GPC`) |
-| Graphics | The name of the graphics card from WebGL. Some browsers give only a general name. |
+| Graphics | The name of the graphics card from WebGL. Some browsers give only a general name. Chrome-based browsers add the graphics layer ANGLE: the page shows the card only, and the full name on hover. |
 
 - A value that the browser does not give is "Not available".
 - The values stay in the browser. They are not in `/v1/me`.
