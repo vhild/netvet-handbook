@@ -10,6 +10,7 @@ The check covers only the connection. It does not check the computer. A browser 
 - netvet sends the address of the visitor to nobody.
 - netvet does not write the address or the request facts to the disk or into a log.
 - All facts come from lists that are already on the server.
+- The time zone of the browser stays in the browser. The script loads the file `/tz.json`, which is the same for each visitor.
 - The link "Full lookup" opens a normal [lookup](lookup.md) of the address. That lookup asks the registry and DNS servers. So it starts only after a click.
 
 ## Facts
@@ -20,6 +21,8 @@ The check covers only the connection. It does not check the computer. A browser 
 | Other version | The address of the other IP version, or a note that the version does not work. | A test over `v4.netvet.me` or `v6.netvet.me` |
 | Network | AS number, name and prefix. | Routing table of RIPE RIS and the list of network names of RIPE NCC |
 | Country of the network | The country where the network is registered. | The list of network names |
+| Size of the network | The IPv4 prefixes, the IPv4 addresses and the IPv6 prefixes that the network announces, and its rank. See below. | Routing table of RIPE RIS |
+| Time zone of your browser | The time zone and its country. See below. | The browser |
 | Route check (RPKI) | Valid, invalid or unknown. | The RPKI data of netvet |
 | Type of the network | CDN, cloud or hosting provider, if netvet knows the network. | A built-in list of large networks |
 | Tor exit | Yes or no. | The exit list of the Tor Project |
@@ -38,6 +41,37 @@ Rules for the text:
 The country of the network is the country of its registration. It is not the location of the visitor.
 A large provider, a VPN or a cloud network can serve visitors in many countries.
 The browser gives the name of the country in the language of the visitor.
+
+### Size of the network
+
+netvet counts the routes of the origin AS in the routing table of RIPE RIS.
+
+| Fact | Rule |
+| --- | --- |
+| IPv4 prefixes | The routes with this origin. A prefix with several origins counts for each of them. |
+| IPv4 addresses | The union of the IPv4 prefixes. A prefix inside a larger prefix of the same AS does not count twice. |
+| IPv6 prefixes | The routes with this origin. IPv6 has no count of addresses: the numbers are too large to mean something. |
+| Rank | The place of the AS by IPv4 addresses among all AS with IPv4 routes: the largest 1%, 5% or 25%, or nothing. |
+
+Example: "AS3320 announces 915 IPv4 prefixes with 34.3 million addresses and 42 IPv6 prefixes. It is among the largest 1% of the networks."
+
+- The table counts only routes that at least 10 RIS peers see.
+- The numbers show the announced size, not the number of customers.
+- netvet computes the table again with each new routing table.
+
+### Time zone of your browser
+
+The script reads the time zone of the browser, for example `Europe/Berlin`. The file `/tz.json` gives its country. It comes from the IANA time zone database.
+
+| Case | Text |
+| --- | --- |
+| Same country as the network | Only the time zone. |
+| Different country | "Your browser is set to Germany, but the network is registered in the United States. This is normal for a VPN, a relay service or travel." |
+| Unknown time zone or no country of the network | Only the time zone. |
+
+- The language of the browser is only a second sign: many people use `en-US` in all countries. A different language region alone gives no text.
+- Without JavaScript, the row is missing.
+- The time zone is not in `/v1/me`. Only the browser knows it.
 
 ### Second half of the IPv6 address
 
@@ -72,6 +106,7 @@ If IPv4 and IPv6 use different networks, the page says: "This can be normal. If 
 | `GET https://netvet.me/` | The page |
 | `GET https://netvet.me/ip` | Only the address as text, with a line break at the end |
 | `GET https://netvet.me/v1/me` | The facts as JSON |
+| `GET https://netvet.me/tz.json` | The country of each time zone, for the script of the page |
 
 `v4.netvet.me` and `v6.netvet.me` answer the same requests.
 
@@ -81,7 +116,7 @@ Example for `GET /v1/me` (shortened):
 {
   "ip": "2001:db8::211:22ff:fe33:4455",
   "version": 6,
-  "network": { "prefix": "2001:db8::/32", "asn": 64500, "name": "EXAMPLE-AS Example Ltd, DE", "country": "DE", "other_origins": [] },
+  "network": { "prefix": "2001:db8::/32", "asn": 64500, "name": "EXAMPLE-AS Example Ltd, DE", "country": "DE", "size": { "ipv4_prefixes": 12, "ipv4_addresses": 65536, "ipv6_prefixes": 3, "top_percent": 5 }, "other_origins": [] },
   "rpki": "valid",
   "network_type": null,
   "tor_exit": null,
@@ -91,6 +126,7 @@ Example for `GET /v1/me` (shortened):
 
 - An unknown value is `null`.
 - `network.country` is `null` if the list has no country for the network.
+- `network.size` is `null` if a routing table is missing. `top_percent` is 1, 5, 25 or `null`.
 - `ipv6_interface` exists only for an IPv6 address.
 - `tor_exit` is `null` for an IPv6 address that is not in the list, because the list has only IPv4 addresses.
 - The object `request` has the facts of "Your request". An AI agent can see what websites see of its requests.
