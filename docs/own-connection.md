@@ -180,6 +180,15 @@ An IPv6 address has two halves of 64 bits. The provider gives the first half. Th
 netvet does not show the hardware address and does not look up the maker of the device.
 The rule sees only the form of the address. A random address can still stay the same for a long time.
 
+### Proxy headers
+
+A proxy between your program and netvet often adds headers, for example `Via` or `X-Forwarded-For`. The row "Proxy headers" and the field `request.proxy_headers` of `GET /v1/me` show them.
+
+- Over HTTPS, a proxy can add headers only if it opens the encryption. So a proxy header over HTTPS is a sign of TLS interception, for example by a company proxy or an antivirus.
+- A program can also send these headers itself. So the page says "probably".
+- netvet checks `Via`, `Forwarded`, `X-Forwarded-For`, `X-Forwarded-Host`, `X-Forwarded-Proto`, `X-Real-IP`, `True-Client-IP`, `CF-Connecting-IP`, `X-Client-IP`, `Client-IP`, `X-Cluster-Client-IP`, `X-Originating-IP`, `Fastly-Client-IP`, `X-ProxyUser-IP` and `X-BlueCoat-Via`.
+- The web server of netvet changes some of these headers. It keeps a copy of the values of your program, so netvet shows the values that your program sent.
+
 ### Summary for agents
 
 `GET /v1/me` has the object `summary`. It says in one sentence how websites probably treat the address. The page does not show it, because its rows show the same facts.
