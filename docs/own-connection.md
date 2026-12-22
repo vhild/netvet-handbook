@@ -189,6 +189,26 @@ A proxy between your program and netvet often adds headers, for example `Via` or
 - netvet checks `Via`, `Forwarded`, `X-Forwarded-For`, `X-Forwarded-Host`, `X-Forwarded-Proto`, `X-Real-IP`, `True-Client-IP`, `CF-Connecting-IP`, `X-Client-IP`, `Client-IP`, `X-Cluster-Client-IP`, `X-Originating-IP`, `Fastly-Client-IP`, `X-ProxyUser-IP` and `X-BlueCoat-Via`.
 - The web server of netvet changes some of these headers. It keeps a copy of the values of your program, so netvet shows the values that your program sent.
 
+### Certificate check
+
+A company proxy or an antivirus can open the TLS connection. It then shows your program its own certificate instead of the certificate of netvet. `GET /v1/me` names the real certificate in `tls_certificate`. A client without a browser can compare it:
+
+```sh
+pin=$(curl -s https://netvet.me/v1/me | sed -n 's/.*"public_key_sha256":"\([^"]*\)".*/\1/p')
+curl -s -o /dev/null --pinnedpubkey "sha256//$pin" https://netvet.me/ip && echo "same certificate" || echo "another certificate: a proxy opens TLS"
+```
+
+| Field | Meaning |
+| --- | --- |
+| `sha256` | SHA-256 of the certificate, in lower case hex. `openssl x509 -fingerprint -sha256` shows it with colons. |
+| `public_key_sha256` | SHA-256 of the public key, in base64, for `curl --pinnedpubkey`. |
+| `not_after` | The end of the validity. |
+| `checked_at` | When netvet read the certificate. |
+
+- netvet reads its certificates every 2 minutes from its own web server. After a renewal, the check can be wrong for at most 2 minutes.
+- A proxy that opens TLS usually does not change the body of an answer. A proxy that changes it can hide itself from this check.
+- The page cannot do this check: a script in the browser cannot read the certificate.
+
 ### Summary for agents
 
 `GET /v1/me` has the object `summary`. It says in one sentence how websites probably treat the address. The page does not show it, because its rows show the same facts.
