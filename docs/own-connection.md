@@ -34,7 +34,7 @@ The check covers only the connection. It does not check the computer. A browser 
 | Tor exit | Yes or no. | The exit list of the Tor Project |
 | Second half of the IPv6 address | Hardware, manual or random. See below. | The address |
 | What scripts can read | Screen and device, settings and the graphics card. See below. | The browser |
-| Your request | Kind of client, browser and system, HTTP version, TLS, privacy signals, languages and all request headers. | The request |
+| Your request | Kind of client, browser and system, HTTP version, TLS, key exchange, privacy signals, languages and all request headers. See below. | The request |
 
 Rules for the text:
 
@@ -128,6 +128,19 @@ Most routers and providers translate addresses (NAT). The WebRTC test asks the S
 - With a VPN, the test shows the NAT of the VPN server.
 - IPv6 normally has no NAT. The lines for IPv6 say "your connection".
 - Without JavaScript or without WebRTC, the row is missing.
+
+### Key exchange
+
+The row "Key exchange" in "Your request" names the key exchange group of the TLS connection, as Go names it.
+
+| Group | Text on the page |
+| --- | --- |
+| A group with ML-KEM, for example `X25519MLKEM768` | "Post-quantum: your browser and netvet use ML-KEM." |
+| A classic group, for example `X25519` or `CurveP256` | "Classic: an attacker who records the connection today can possibly decrypt it later with a quantum computer." |
+| No value | "Unknown", for example for a resumed connection without a new key exchange |
+
+- `GET /v1/me` has the fields `request.tls.key_exchange` and `request.tls.post_quantum`.
+- netvet watches the same fact for large websites: see the [post-quantum observer](pq-observer.md).
 
 ### DNS
 
