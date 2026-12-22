@@ -29,6 +29,7 @@ The check covers only the connection. It does not check the computer. A browser 
 | Route check (RPKI) | Valid, invalid or unknown. | The RPKI data of netvet |
 | Type of the network | CDN, cloud or hosting provider, if netvet knows the network. | A built-in list of large networks |
 | WebRTC | The addresses that a website can learn through WebRTC. See below. | A test with the STUN server of netvet |
+| NAT type | Does your NAT use the same public port for each destination? See below. | The WebRTC test, with a second port of the STUN server |
 | DNS | The resolvers that look up names for your device, and a possible DNS leak. See below. | A test with the name server of netvet |
 | Tor exit | Yes or no. | The exit list of the Tor Project |
 | Second half of the IPv6 address | Hardware, manual or random. See below. | The address |
@@ -98,7 +99,7 @@ The script of each website can read these values without a question to the visit
 
 WebRTC is the part of the browser for video calls. The script of any website can use it to learn the addresses of the browser, without a question. A VPN in the browser, for example an extension, is often only a proxy. WebRTC can go around it.
 
-The script of the page asks the STUN server of netvet (UDP port 3478 on `v4.netvet.me` and `v6.netvet.me`) for the address that it sees.
+The script of the page asks the STUN server of netvet (UDP ports 3478 and 3479 on `v4.netvet.me` and `v6.netvet.me`) for the address that it sees.
 
 | Case | Text on the page |
 | --- | --- |
@@ -112,6 +113,21 @@ The script of the page asks the STUN server of netvet (UDP port 3478 on `v4.netv
 - An IPv6 address in the same /64 network as the page counts as the same address. A device has several addresses there.
 - For another address, the script asks `GET /v1/me/network?ip=` for its network. netvet uses only its own lists and stores nothing.
 - Without JavaScript, the row is missing.
+
+### NAT type
+
+Most routers and providers translate addresses (NAT). The WebRTC test asks the STUN server of netvet on two ports, 3478 and 3479. If both ports see the same public port, direct connections for calls and games usually work.
+
+| Case | Text on the page |
+| --- | --- |
+| Same port (endpoint-independent mapping) | "IPv4: your NAT uses the same public port for each destination. Direct connections for calls and games usually work." |
+| Another port (symmetric NAT) | "IPv4: your NAT uses another public port for each destination. Direct connections for calls and games often fail and need a relay server." |
+| Port 3479 gets no answer | "netvet cannot test the NAT type: port 3479 gets no answer." |
+
+- netvet has one IPv4 address. So the test sees only the mapping of the NAT, not its filtering. The full test of RFC 5780 needs a second address.
+- With a VPN, the test shows the NAT of the VPN server.
+- IPv6 normally has no NAT. The lines for IPv6 say "your connection".
+- Without JavaScript or without WebRTC, the row is missing.
 
 ### DNS
 
