@@ -167,6 +167,25 @@ A VPN must also carry the DNS requests. Otherwise the internet provider sees the
 - The test sees only the last resolver. A router that forwards the requests to the provider shows the resolver of the provider.
 - Without JavaScript, the row is missing.
 
+### DNS rewrite check
+
+Some resolvers give an address for a name that does not exist, for example of an advertising page or a block page. Then a typing error in a name leads to another server. A client without a browser can check it after the DNS test, with the same token:
+
+```sh
+answer=$(python3 -c 'import socket, sys
+try: print(",".join(sorted({a[4][0] for a in socket.getaddrinfo(sys.argv[1], None)})))
+except socket.gaierror as e: print("none" if e.errno in (socket.EAI_NONAME, getattr(socket, "EAI_NODATA", 0)) else "")' "$token-5.dns.netvet.me")
+curl -s "https://netvet.me/v1/me/dns?token=$token&answer=$answer"
+```
+
+| `rewrite.result` | Meaning |
+| --- | --- |
+| `no_rewrite` | The name has no address. This is correct. |
+| `rewritten` | The resolver gave addresses. `rewrite.addresses` names their networks. |
+
+- `answer` is `none` or at most 8 addresses. An empty value means that the lookup failed for another reason. Then the answer has no `rewrite`.
+- A browser cannot do this check: a script cannot read the answer of a DNS lookup.
+
 ### Second half of the IPv6 address
 
 An IPv6 address has two halves of 64 bits. The provider gives the first half. The device chooses the second half, the interface ID.

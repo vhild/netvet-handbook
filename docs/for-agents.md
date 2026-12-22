@@ -33,7 +33,7 @@ flowchart TD
 
 ## Check your own connection
 
-`https://netvet.me/v1/me` shows the facts of the own address: network, RPKI and Tor exit. `summary.text` says in one sentence how websites probably treat the address, see [summary for agents](own-connection.md#summary-for-agents). `request.proxy_headers` lists headers that a proxy added, see [proxy headers](own-connection.md#proxy-headers). `tls_certificate` names the real certificate of netvet, see [certificate check](own-connection.md#certificate-check). The DNS test shows which resolver the environment of the agent uses. It needs no browser:
+`https://netvet.me/v1/me` shows the facts of the own address: network, RPKI and Tor exit. `summary.text` says in one sentence how websites probably treat the address, see [summary for agents](own-connection.md#summary-for-agents). `request.proxy_headers` lists headers that a proxy added, see [proxy headers](own-connection.md#proxy-headers). `tls_certificate` names the real certificate of netvet, see [certificate check](own-connection.md#certificate-check). The parameter `answer` of `/v1/me/dns` checks whether the resolver changes answers, see [DNS rewrite check](own-connection.md#dns-rewrite-check). The DNS test shows which resolver the environment of the agent uses. It needs no browser:
 
 ```sh
 token=$(LC_ALL=C tr -dc a-z0-9 </dev/urandom | head -c 16)
@@ -52,6 +52,7 @@ The changes of `/v1/` during the beta, newest first.
 
 | Date | Change |
 | --- | --- |
+| 2026-12-22 | New: the parameter `answer` and the field `rewrite` in `https://netvet.me/v1/me/dns`. See [DNS rewrite check](own-connection.md#dns-rewrite-check). |
 | 2026-12-22 | New: the object `tls_certificate` in `https://netvet.me/v1/me`. See [certificate check](own-connection.md#certificate-check). |
 | 2026-12-22 | New: the list `request.proxy_headers` in `https://netvet.me/v1/me`. The list `request.headers` now shows `Via`, `Forwarded` and the `X-Forwarded-` headers with the values of the client. See [proxy headers](own-connection.md#proxy-headers). |
 | 2026-12-22 | New: the object `summary` (`kind`, `text`) in `https://netvet.me/v1/me`. See [summary for agents](own-connection.md#summary-for-agents). |
