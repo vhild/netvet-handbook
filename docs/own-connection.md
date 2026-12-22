@@ -124,6 +124,8 @@ Most routers and providers translate addresses (NAT). The WebRTC test asks the S
 | Another port (symmetric NAT) | "IPv4: symmetric NAT. Calls and games often need a relay server." |
 | Port 3479 gets no answer | "IPv4: unknown, port 3479 gets no answer." |
 
+If IPv4 and IPv6 have the same result, the row shows one line: "IPv4 and IPv6: same port for each destination. Calls and games usually connect directly."
+
 - netvet has one IPv4 address. So the test sees only the mapping of the NAT, not its filtering. The full test of RFC 5780 needs a second address.
 - With a VPN, the test shows the NAT of the VPN server.
 - IPv6 normally has no NAT. The lines for IPv6 say "your connection".
