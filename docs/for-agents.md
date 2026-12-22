@@ -31,12 +31,28 @@ flowchart TD
 - From 2027-01-01, within `/v1/`, netvet only adds fields. A breaking change then gets `/v2/`, and `/v1/` stays at least 6 months after that.
 - Each request only reads public data. A sandbox is not needed.
 
+## Check your own connection
+
+`https://netvet.me/v1/me` shows the facts of the own address: network, RPKI and Tor exit. The DNS test shows which resolver the environment of the agent uses. It needs no browser:
+
+```sh
+token=$(LC_ALL=C tr -dc a-z0-9 </dev/urandom | head -c 16)
+for n in 1 2 3 4; do curl -s -m 5 "https://$token-$n.dns.netvet.me/" >/dev/null; done
+curl -s "https://netvet.me/v1/me/dns?token=$token"
+```
+
+- The requests in the loop fail. This is expected: the names do not exist, and netvet only notes which resolver asked for them.
+- Ask for the result within 2 minutes. The results are described in [own connection](own-connection.md#dns).
+- The result compares the resolvers with the address of the last request. For an agent with a shell, this is the address of its environment.
+- There is no MCP tool for the test. An MCP tool runs on the netvet server, so it cannot look up names with the resolver of the agent.
+
 ## Changes
 
 The changes of `/v1/` during the beta, newest first.
 
 | Date | Change |
 | --- | --- |
+| 2026-12-22 | New: the DNS test for agents in `/llms.txt`, see [check your own connection](#check-your-own-connection). The API did not change. |
 | 2026-12-19 | New: the fields `network.country` and `ipv6_interface` in `https://netvet.me/v1/me`. See [own connection](own-connection.md). |
 | 2026-12-18 | New: `/v1/domain/{name}/subdomains` answers the top 10,000 domains at once from netvet's weekly search, with `stored` and `note`. `?live=true` and the MCP argument `live` ask for a new search. See [lookup](lookup.md#stored-answers-of-the-weekly-search). |
 | 2026-12-18 | New: the field `mixed` in `/v1/pq/domain/{name}`: the last confirmation test found addresses with and without ML-KEM. See [post-quantum observer](pq-observer.md#confirmation-test). |
