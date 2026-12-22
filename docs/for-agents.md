@@ -33,7 +33,7 @@ flowchart TD
 
 ## Check your own connection
 
-`https://netvet.me/v1/me` shows the facts of the own address: network, RPKI and Tor exit. The DNS test shows which resolver the environment of the agent uses. It needs no browser:
+`https://netvet.me/v1/me` shows the facts of the own address: network, RPKI and Tor exit. `summary.text` says in one sentence how websites probably treat the address, see [summary for agents](own-connection.md#summary-for-agents). The DNS test shows which resolver the environment of the agent uses. It needs no browser:
 
 ```sh
 token=$(LC_ALL=C tr -dc a-z0-9 </dev/urandom | head -c 16)
@@ -52,6 +52,7 @@ The changes of `/v1/` during the beta, newest first.
 
 | Date | Change |
 | --- | --- |
+| 2026-12-22 | New: the object `summary` (`kind`, `text`) in `https://netvet.me/v1/me`. See [summary for agents](own-connection.md#summary-for-agents). |
 | 2026-12-22 | New: the DNS test for agents in `/llms.txt`, see [check your own connection](#check-your-own-connection). The API did not change. |
 | 2026-12-19 | New: the fields `network.country` and `ipv6_interface` in `https://netvet.me/v1/me`. See [own connection](own-connection.md). |
 | 2026-12-18 | New: `/v1/domain/{name}/subdomains` answers the top 10,000 domains at once from netvet's weekly search, with `stored` and `note`. `?live=true` and the MCP argument `live` ask for a new search. See [lookup](lookup.md#stored-answers-of-the-weekly-search). |

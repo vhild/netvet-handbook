@@ -180,6 +180,21 @@ An IPv6 address has two halves of 64 bits. The provider gives the first half. Th
 netvet does not show the hardware address and does not look up the maker of the device.
 The rule sees only the form of the address. A random address can still stay the same for a long time.
 
+### Summary for agents
+
+`GET /v1/me` has the object `summary`. It says in one sentence how websites probably treat the address. The page does not show it, because its rows show the same facts.
+
+| `kind` | Rule | Example of `text` |
+| --- | --- | --- |
+| `tor_exit` | The address is a Tor exit. | "Tor exit. Many websites block Tor or show a captcha." |
+| `cloud` | The network is a known cloud. | "Cloud network (Amazon Web Services). Many websites block or challenge requests from cloud networks." |
+| `hosting` | The network is a known hosting provider. | "Hosting network (Hetzner). Many websites block or challenge requests from hosting networks. VPNs and proxies often use them." |
+| `cdn` | The network is a known CDN. | "CDN network (Cloudflare). The request probably comes through a proxy or a VPN service of this provider." |
+| `other` | The network is not in the list. | "AS3320 is not in netvet's list of hosting, cloud and CDN networks. It is probably an internet provider or a company network. Websites usually treat it as an ordinary visitor." |
+| `unknown` | No route contains the address. | "netvet does not know the network of this address." |
+
+With RPKI `invalid`, the text adds: "The route of this address is RPKI invalid. Some networks drop its packets."
+
 ## IPv4 and IPv6
 
 One connection uses only one IP version. So a small script on the page asks the other host name:
