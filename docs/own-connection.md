@@ -120,9 +120,9 @@ Most routers and providers translate addresses (NAT). The WebRTC test asks the S
 
 | Case | Text on the page |
 | --- | --- |
-| Same port (endpoint-independent mapping) | "IPv4: your NAT uses the same public port for each destination. Direct connections for calls and games usually work." |
-| Another port (symmetric NAT) | "IPv4: your NAT uses another public port for each destination. Direct connections for calls and games often fail and need a relay server." |
-| Port 3479 gets no answer | "netvet cannot test the NAT type: port 3479 gets no answer." |
+| Same port (endpoint-independent mapping) | "IPv4: same port for each destination. Calls and games usually connect directly." |
+| Another port (symmetric NAT) | "IPv4: symmetric NAT. Calls and games often need a relay server." |
+| Port 3479 gets no answer | "IPv4: unknown, port 3479 gets no answer." |
 
 - netvet has one IPv4 address. So the test sees only the mapping of the NAT, not its filtering. The full test of RFC 5780 needs a second address.
 - With a VPN, the test shows the NAT of the VPN server.
@@ -152,16 +152,16 @@ A VPN must also carry the DNS requests. Otherwise the internet provider sees the
 
 | Result | Text on the page |
 | --- | --- |
-| `same_network` | "The resolvers are in the network of the page or of the same provider. This is normal." |
-| `public_resolver` | "Your device uses the public DNS of Cloudflare. If you did not choose it, your browser probably uses its setting Secure DNS (DNS over HTTPS)." |
-| `possible_leak` | "The page came through AS49981 (WorldStream), NL, but your DNS requests come from AS3320 (DTAG), DE. Your internet provider possibly sees the names that you look up." |
-| `other_network` | "The resolvers are in another network than the page. This can be normal: some providers and VPNs use a separate network for DNS." |
-| `no_request` | "netvet got no DNS request. A browser extension or a setting possibly blocks the test." |
-| `unknown_network` | "netvet does not know the network of all resolvers." |
+| `same_network` | "Normal: the same network as the page." |
+| `public_resolver` | "Public DNS of Cloudflare. If you did not choose it, your browser probably uses Secure DNS." |
+| `possible_leak` | "Possible leak: the page came through AS49981 (WorldStream), NL. Your internet provider possibly sees the names that you look up." |
+| `other_network` | "Another network than the page. Some providers and VPNs do this." |
+| `no_request` | "No DNS request arrived. An extension or a setting possibly blocks the test." |
+| `unknown_network` | "netvet does not know the network of some resolvers." |
 
 - `possible_leak` needs two signs: the page came through a hosting, cloud or CDN network or through Tor, and a resolver is in an ordinary network. A resolver in another hosting network is no leak: many VPNs run their resolvers there.
 - The public resolvers are Cloudflare, Google, Quad9, OpenDNS, NextDNS and AdGuard.
-- Some resolvers send a part of your address with the question (EDNS Client Subnet). The page shows it: "Your resolver sends a part of your address (203.0.113.0/24) to the name servers of the websites."
+- Some resolvers send a part of your address with the question (EDNS Client Subnet). The page shows it: "Your resolver tells websites a part of your address: 203.0.113.0/24."
 - The test sees only the last resolver. A router that forwards the requests to the provider shows the resolver of the provider.
 - Without JavaScript, the row is missing.
 
