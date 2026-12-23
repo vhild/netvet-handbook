@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "netvet",
+  "description": "Claude Code plugin of netvet: public facts about domains, hosts and IP addresses.",
+  "owner": {
+    "name": "netvet",
+    "url": "https://netvet.sh"
+  },
+  "plugins": [
+    {
+      "name": "netvet",
+      "description": "Look up domains, hosts, URLs and IP addresses with netvet: DNS, mail security, registration, hosting network, RPKI, BGP incidents, subdomains and website facts.",
+      "source": "./plugins/netvet",
+      "category": "security",
+      "homepage": "https://netvet.sh"
+    }
+  ]
+}

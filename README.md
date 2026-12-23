@@ -47,6 +47,16 @@ flowchart LR
 | [Data sources](docs/data-sources.md) | All sources and what netvet uses them for. |
 | [For AI agents](docs/for-agents.md) | API, OpenAPI, MCP server and the rules. |
 
+## Claude Code plugin
+
+Install the netvet plugin in Claude Code. It contains the netvet skill and the MCP server.
+
+```text
+/plugin install netvet --marketplace vhild/netvet-handbook
+```
+
+With an older Claude Code, run `/plugin marketplace add vhild/netvet-handbook`, then `/plugin install netvet@netvet`. See [plugins/netvet](plugins/netvet/README.md).
+
 ## Feedback and issues
 
 - **Wrong result or a bug:** open an [issue](../../issues/new/choose).

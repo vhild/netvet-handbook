@@ -1,0 +1,25 @@
+{
+  "name": "netvet",
+  "displayName": "netvet",
+  "version": "0.1.0",
+  "description": "Look up public facts about a domain, host, URL or IP address with netvet (netvet.sh): DNS records, mail security, DNSSEC, registration and age, servers with network owner, RPKI, hosting or CDN, BGP incidents, subdomains from Certificate Transparency, post-quantum TLS and website facts. Contains the netvet skill and the netvet MCP server.",
+  "author": {
+    "name": "netvet",
+    "url": "https://netvet.sh"
+  },
+  "homepage": "https://netvet.sh",
+  "repository": "https://github.com/vhild/netvet-handbook",
+  "keywords": [
+    "dns",
+    "domain",
+    "ip",
+    "bgp",
+    "rpki",
+    "rdap",
+    "whois",
+    "tls",
+    "security",
+    "osint"
+  ],
+  "privacyPolicyUrl": "https://netvet.sh/privacy"
+}

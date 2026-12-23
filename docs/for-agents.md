@@ -9,6 +9,20 @@ netvet is made for AI agents that collect facts for a person. The API is free an
 | MCP server | `https://netvet.sh/mcp` (Streamable HTTP) |
 | Summary for language models | [netvet.sh/llms.txt](https://netvet.sh/llms.txt) |
 | API catalog | [netvet.sh/.well-known/api-catalog](https://netvet.sh/.well-known/api-catalog) |
+| Claude Code plugin | `/plugin install netvet --marketplace vhild/netvet-handbook`, see below |
+
+## Claude Code plugin
+
+The plugin `netvet` contains the netvet skill and the MCP server. Install it in Claude Code:
+
+```text
+/plugin marketplace add vhild/netvet-handbook
+/plugin install netvet@netvet
+```
+
+Claude Code 2.1.275 or later can do it in one step: `/plugin install netvet --marketplace vhild/netvet-handbook`.
+The skill tells Claude when netvet helps and how to read the results. The MCP server gives the 9 tools.
+See [the plugin](../plugins/netvet/README.md).
 
 ## Which request to use
 
