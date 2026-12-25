@@ -1,7 +1,7 @@
 {
   "name": "netvet",
   "displayName": "netvet",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Look up public facts about a domain, host, URL or IP address with netvet (netvet.sh): DNS records, mail security, DNSSEC, registration and age, servers with network owner, RPKI, hosting or CDN, BGP incidents, subdomains from Certificate Transparency, post-quantum TLS and website facts. Contains the netvet skill and the netvet MCP server.",
   "author": {
     "name": "netvet",
@@ -21,5 +21,7 @@
     "security",
     "osint"
   ],
-  "privacyPolicyUrl": "https://netvet.sh/privacy"
+  "privacyPolicyUrl": "https://netvet.sh/privacy",
+  "license": "MIT",
+  "icon": ".claude-plugin/icon.png"
 }

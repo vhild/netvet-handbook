@@ -36,3 +36,7 @@ Then ask Claude, for example: "Who runs example.com, and where is it hosted?"
 
 - [For AI agents](../../docs/for-agents.md): the API, the MCP server and `/llms.txt`.
 - [Lookup](../../docs/lookup.md): the facts of a lookup and their sources.
+
+## License
+
+The plugin uses the [MIT license](LICENSE). It covers only the files in this folder.
