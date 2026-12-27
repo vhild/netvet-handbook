@@ -17,6 +17,7 @@ It offers the same groups as current browsers and reads the group that the serve
 | No answer | Timeout, closed port or TLS error |
 
 The share on the report counts only the websites that answered.
+The headline of the page counts the top 10,000, which netvet tests each day. A second line gives the share of all 100,000 domains, from the last test of each domain.
 
 ## Schedule
 

@@ -66,6 +66,7 @@ The changes of `/v1/` during the beta, newest first.
 
 | Date | Change |
 | --- | --- |
+| 2026-12-27 | New: the object `all_domains` in `/v1/pq`: the last result of each domain of the top 100,000, tested each week. See [post-quantum observer](pq-observer.md). |
 | 2026-12-22 | New: the parameter `answer` and the field `rewrite` in `https://netvet.me/v1/me/dns`. See [DNS rewrite check](own-connection.md#dns-rewrite-check). |
 | 2026-12-22 | New: the object `tls_certificate` in `https://netvet.me/v1/me`. See [certificate check](own-connection.md#certificate-check). |
 | 2026-12-22 | New: the list `request.proxy_headers` in `https://netvet.me/v1/me`. The list `request.headers` now shows `Via`, `Forwarded` and the `X-Forwarded-` headers with the values of the client. See [proxy headers](own-connection.md#proxy-headers). |
