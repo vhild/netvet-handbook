@@ -66,6 +66,7 @@ The changes of `/v1/` during the beta, newest first.
 
 | Date | Change |
 | --- | --- |
+| 2026-12-31 | Fixed: each error of `/v1/` is JSON with the field `error`. Before, a missing or wrong query parameter, invalid UTF-8 in the path and a wrong method gave plain text. `/v1/incident/{number}` with a number that is not valid now gives 400 (before: 404). OpenAPI now describes `gaps` in an incident, `tls.issuer_organization` and `tls.error` in the web check, `sources[].error` in the subdomains, `docs` in an error, and both answer forms of `/v1/lookup`. |
 | 2026-12-27 | New: the object `all_domains` in `/v1/pq`: the last result of each domain of the top 100,000, tested each week. See [post-quantum observer](pq-observer.md). |
 | 2026-12-22 | New: the parameter `answer` and the field `rewrite` in `https://netvet.me/v1/me/dns`. See [DNS rewrite check](own-connection.md#dns-rewrite-check). |
 | 2026-12-22 | New: the object `tls_certificate` in `https://netvet.me/v1/me`. See [certificate check](own-connection.md#certificate-check). |
